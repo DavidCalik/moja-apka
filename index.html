@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sk" data-theme="dark" data-ver="9c4395e390">
+<html lang="sk" data-theme="dark" data-ver="fc1e459f96">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
@@ -2120,6 +2120,24 @@ $('aiMic').onclick=()=>{if(!dict)return;if(micOn){dict.stop().catch(()=>{});retu
 // ===== štart =====
 drawCats();loadLocal();render();
 setInterval(()=>{if(tab==='kal'&&calMode!=='m'&&calMode!=='y'&&!drag)renderKal();else if(tab==='home')renderHome()},60000);
+{// ===== automatická záloha na Google Disk (kód je len v telefóne, nie na GitHube) =====
+const autoDisk=({app,build,has,done})=>{const K='moje-apky-disk-'+app,get=()=>{try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}},set=o=>{try{o?localStorage.setItem(K,JSON.stringify(o)):localStorage.removeItem(K)}catch(e){}};
+ let busy=false;
+ const send=async force=>{const c=get();if(!c||busy||!navigator.onLine||!has())return false;if(!force&&(Date.now()-(c.ok||0)<72e6||Date.now()-(c.tr||0)<6e5))return false;
+  busy=true;let ok=false;try{const data=await build(),ac=new AbortController,t=setTimeout(()=>ac.abort(),9e4);
+   try{const r=await fetch(c.u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({k:c.k,app,data}),signal:ac.signal});ok=(await r.json()).ok===true}finally{clearTimeout(t)}}catch(e){}
+  busy=false;const n=get();if(n){n.tr=Date.now();if(ok){n.ok=Date.now();n.bad=0}else n.bad=(n.bad||0)+1;set(n)}done(ok,!!force);return ok};
+ const when=()=>{const c=get();return!c?'Vypnuté':c.ok?'Naposledy '+new Date(c.ok).toLocaleString('sk-SK',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})+(c.bad>2?' · teraz sa nedarí poslať':''):'Zatiaľ nič neodišlo'};
+ const open=()=>{const d=document.createElement('dialog'),c=get();d.className='adk';
+  d.innerHTML='<style>.adk{box-sizing:border-box;width:min(92vw,420px);border:0;border-radius:24px;padding:20px;background:#22262e;color:#fff;font:16px/1.45 system-ui,sans-serif}.adk::backdrop{background:#000a}.adk h2{margin:0 0 6px;font-size:20px;color:#fff}.adk p{margin:0 0 14px;font-size:15px;color:#c5cad3}.adk textarea{box-sizing:border-box;width:100%;height:96px;border:1px solid #4a5160;border-radius:14px;padding:12px;background:#15181e;color:#fff;font:16px/1.3 system-ui;resize:none}.adk button{display:block;box-sizing:border-box;width:100%;padding:0 16px;text-align:center;min-height:50px;margin-top:10px;border:0;border-radius:16px;font:700 16px system-ui;background:#363c48;color:#fff}.adk .y{background:#fff;color:#111}</style><h2>Záloha na Google Disk</h2><p></p>'+(c?'<button class="y" data-x="now">Poslať teraz</button><button data-x="off">Vypnúť</button>':'<textarea aria-label="Kód na zapnutie" placeholder="Sem vlož kód" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><button class="y" data-x="on">Zapnúť</button>')+'<button data-x="no">Zavrieť</button>';
+  const p=d.querySelector('p');p.textContent=c?when():'Keď ju zapneš, appka pošle zálohu na tvoj Disk sama, najviac raz za deň, keď ju otvoríš s internetom.';
+  d.onclose=()=>d.remove();d.onclick=async e=>{const b=e.target.closest('[data-x]');if(!b||busy)return;const x=b.dataset.x;if(x==='no')return d.close();if(x==='off'){set(null);done(null,false);return d.close()}
+   if(x==='on'){const m=d.querySelector('textarea').value.replace(/\s/g,'').match(/(https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec)#(\w{32,})/);if(!m){p.textContent='Toto nie je celý kód. Skopíruj ho znova celý.';return}set({u:m[1],k:m[2]})}
+   if(!has()){set(x==='on'?null:get());p.textContent='Najprv si nahraj svoje dáta, zatiaľ nie je čo zálohovať.';return}
+   p.textContent='Posielam zálohu…';b.disabled=true;const ok=await send(true);if(ok){p.textContent='Hotovo, záloha je na tvojom Disku.';d.querySelector('textarea')?.remove();b.remove();d.querySelector('[data-x=off]')?.remove()}else{if(x==='on')set(null);b.disabled=false;p.textContent='Nepodarilo sa to poslať. Skontroluj internet a kód a skús znova.';done(null,false)}};
+  document.body.append(d);d.showModal()};
+ const tick=()=>{if(!document.hidden)send(false)};setTimeout(tick,4000);document.addEventListener('visibilitychange',()=>setTimeout(tick,2500));addEventListener('online',()=>setTimeout(tick,2500));
+ return{open,on:()=>!!get(),when,send}};
 // ===== samostatná verzia: dáta len v tomto telefóne, beží bez internetu =====
 {const K='moja-apka-zaloha',last=()=>+localStorage.getItem(K)||0,mark=t=>{try{localStorage.setItem(K,t)}catch(e){}};
  const have=()=>items.length+events.length+deals.length+todos.length+notes.length+invs.length>0;
@@ -2127,11 +2145,14 @@ setInterval(()=>{if(tab==='kal'&&calMode!=='m'&&calMode!=='y'&&!drag)renderKal()
  const css=document.createElement('style');css.textContent='.zb{display:flex;align-items:center;gap:12px}.zb div{flex:1}.zb b{display:block;font:700 17px "Space Grotesk"}.zb small{display:block;font-size:13px;color:var(--mut);line-height:1.4}.zb button,.zl{border:0;border-radius:14px;min-height:46px;padding:0 18px;font-weight:700;background:var(--y);color:#1F2C3F}.zl{position:relative;overflow:hidden;display:grid;place-items:center;margin-top:12px}.zl.s{background:var(--bg);color:var(--ink);margin-top:10px}.zl input{position:absolute;inset:0;opacity:0;font-size:0;width:100%;height:100%;cursor:pointer}';document.head.append(css);
  const top=document.createElement('section');top.className='wrap hs';top.id='zTop';document.querySelector('#t_home .hh').after(top);
  const bot=document.createElement('section');bot.className='wrap hs';$('store').before(bot);
- bot.innerHTML='<div class="card"><div class="zb"><div><b>Záloha</b><small id="zL"></small></div><button type="button" data-zb>Uložiť</button></div><label class="zl s">Nahrať zálohu<input type="file" accept=".json,application/json" data-zr aria-label="Vybrať súbor zálohy"></label></div>';
- const show=()=>{const h=have(),due=h&&last()<fri();
+ bot.innerHTML='<div class="card"><div class="zb"><div><b>Záloha</b><small id="zL"></small></div><button type="button" data-zb>Uložiť</button></div><button type="button" class="zl s" data-zd style="width:100%"></button><label class="zl s">Nahrať zálohu<input type="file" accept=".json,application/json" data-zr aria-label="Vybrať súbor zálohy"></label></div>';
+ const pack=()=>JSON.stringify({app:'moja-apka',v:1,ts:Date.now(),items,events,set,deals,todos,invs,invEst,notes,nfolds,tables:tbLocal()});
+ const disk=autoDisk({app:'moja-apka',has:have,build:async()=>pack(),done:ok=>{if(ok)mark(Date.now());show()}});
+ const show=()=>{const h=have(),due=h&&last()<fri()&&!(disk.on()&&Date.now()-last()<6048e5);
   top.hidden=h&&!due;top.innerHTML=!h?'<div class="card"><div class="zb"><div><b>Vitaj v novej apke</b><small>Nahraj svoju zálohu a budeš tu mať kalendár, výdavky, prácu aj poznámky.</small></div></div><label class="zl">Nahrať zálohu<input type="file" accept=".json,application/json" data-zr aria-label="Vybrať súbor zálohy"></label></div>':due?'<div class="card zb"><div><b>Piatková záloha</b><small>Ulož si ju na Google Disk</small></div><button type="button" data-zb>Uložiť</button></div>':'';
+  bot.querySelector('[data-zd]').textContent=disk.on()?'☁️ Na Disk automaticky: zapnuté':'☁️ Zapnúť automaticky na Disk';
   $('zL').textContent=last()?'Naposledy '+new Date(last()).toLocaleDateString('sk-SK',{day:'numeric',month:'long'}):'Dáta sú len v tomto telefóne'};
- const save=async()=>{const n='moja-apka-'+today()+'.json',f=new File([JSON.stringify({app:'moja-apka',v:1,ts:Date.now(),items,events,set,deals,todos,invs,invEst,notes,nfolds,tables:tbLocal()})],n,{type:'application/json'});
+ const save=async()=>{const n='moja-apka-'+today()+'.json',f=new File([pack()],n,{type:'application/json'});
   if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|Android/.test(navigator.userAgent)){try{await navigator.share({files:[f]})}catch(e){if(e.name==='AbortError')return}}
   else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click()}mark(Date.now());show();toast('Záloha je uložená')};
  // obnova: pri rovnakom zázname ostane novší, nič sa nemaže
@@ -2140,13 +2161,14 @@ setInterval(()=>{if(tab==='kal'&&calMode!=='m'&&calMode!=='y'&&!drag)renderKal()
   items=merge(items,j.items);events=merge(events,j.events);deals=merge(deals,j.deals);todos=merge(todos,j.todos);notes=merge(notes,j.notes);nfolds=merge(nfolds,j.nfolds);invs=merge(invs,j.invs);if(!invEst.length&&Array.isArray(j.invEst))invEst=j.invEst;if(first)set=normS(j.set);
   if(Array.isArray(j.tables))try{localStorage.setItem('moja-apka-tab',JSON.stringify(j.tables))}catch(e){}
   if(first)mark(+j.ts||Date.now());saveLocal();render();show();toast('Obnovené: '+(items.length+events.length+deals.length+todos.length+notes.length+invs.length)+' záznamov')};
- document.addEventListener('click',e=>{if(e.target.closest('[data-zb]'))save()});
+ document.addEventListener('click',e=>{if(e.target.closest('[data-zb]'))save();if(e.target.closest('[data-zd]'))disk.open()});
  document.addEventListener('change',e=>{if(e.target.matches('[data-zr]')&&e.target.files[0]){load(e.target.files[0]);e.target.value=''}});
  const r0=renderHome;renderHome=()=>{r0();show()};
  $('store').textContent='Dáta sú uložené v tomto telefóne. Apka funguje aj bez internetu.';show();
  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
  let chk=Date.now();document.addEventListener('visibilitychange',async()=>{if(document.hidden)return;render();if(Date.now()-chk<18e5||!navigator.onLine)return;chk=Date.now();try{const t=await(await fetch('./?v='+chk,{cache:'no-store'})).text(),m=t.match(/data-ver="(\w+)"/);if(m&&m[1]!==document.documentElement.dataset.ver&&!document.querySelector('dialog[open]')&&$('nEd').hidden)location.reload()}catch(e){}});
+}
 }
 }
 </script>
