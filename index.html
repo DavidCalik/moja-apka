@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sk" data-theme="dark" data-ver="c83d51a6f0">
+<html lang="sk" data-theme="dark" data-ver="d94e62b7a1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
@@ -251,6 +251,47 @@ body.desk #stripSec{margin-top:18px}
   <div class="vwrap"><div class="vcar2" id="hVerse" aria-label="Verše dňa, potiahni do strany"></div><div class="vdots2" id="hVd"></div></div>
   <button class="aibar" id="aiBar" hidden><span class="spark">✨</span><span>Povedz mi, čo zapísať…</span><span class="mic">🎤</span></button>
  </div>
+<style>
+/* doplnky */
+.supc{background:var(--card);border-radius:22px;padding:14px 14px 16px}
+.suph{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.suph h2{margin:0;font-size:18px;flex:1}
+.suph small{color:var(--mut);font-size:14px;font-weight:700}
+.suph small.ok{color:var(--y)}
+.suph .lnk{min-height:44px;padding:0 4px 0 10px}
+.supl{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));gap:8px}
+#supV .supl{grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:8px 5px}
+.sup{border:0;background:none;color:var(--mut);padding:0;font:600 12.5px/1.2 Inter,sans-serif;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;-webkit-tap-highlight-color:transparent}
+.sup i{font-style:normal;font-size:23px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line);position:relative}
+.sup span{max-width:100%;overflow-wrap:anywhere;text-align:center}
+.sup[aria-pressed=true]{color:var(--ink)}
+.sup[aria-pressed=true] i{background:var(--y);box-shadow:none}
+.sup[aria-pressed=true] i::after{content:"✓";position:absolute;right:-3px;bottom:-3px;width:21px;height:21px;border-radius:50%;background:#1E9E4A;color:#fff;font:800 13px/21px Inter,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--card)}
+.supm{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.supm b{font:700 18px "Space Grotesk",Inter,sans-serif}
+.supm button{width:44px;height:44px;border:0;border-radius:50%;background:var(--bg);color:var(--ink);font-size:20px}
+.supm button:disabled{opacity:.3}
+.supg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.supg small{color:var(--mut);font-size:12px;padding:2px 0}
+.supg button{border:0;padding:0;background:none;color:var(--ink);height:44px;display:grid;place-items:center;font:600 14px Inter,sans-serif}
+.supg button i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--card) 80%,transparent 82%),conic-gradient(var(--y) var(--p),var(--line) 0)}
+.supg button.full i{background:var(--y);color:#0C1420;font-weight:800}
+.supg button.sel i{outline:2px solid var(--ink);outline-offset:1px}
+.supg button:disabled{color:var(--mut);opacity:.4}.supg button:disabled i{background:none}
+.supd{margin:12px 0 10px;font-size:14px;font-weight:700}
+.sups{margin-top:16px;border-top:1px solid var(--line);padding-top:6px}
+.sups div{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 0;font-size:15px}
+.sups em{font-style:normal;color:var(--mut);font-size:14px}
+.sups u{grid-column:2/4;height:6px;border-radius:4px;background:var(--line);overflow:hidden;text-decoration:none}
+.sups u i{display:block;height:100%;background:var(--y);border-radius:4px}
+.supe{display:grid;grid-template-columns:56px minmax(0,1fr) 44px;gap:8px;margin-bottom:8px}
+.supe .fld{margin:0}.supe .fld:first-child{text-align:center;padding-left:4px;padding-right:4px}
+.supe button{border:0;background:none;color:#ff3b30;font-size:18px}
+</style>
+ <section class="wrap hs" id="supSec"><div class="supc">
+  <div class="suph"><h2>Doplnky</h2><small id="supN"></small><button type="button" class="lnk" id="supOpen">Mesiac ›</button></div>
+  <div class="supl" id="supL"></div>
+ </div></section>
  <section class="wrap hs" id="impSec">
   <div class="impc">
    <div class="imph"><h2><span class="impi">!</span>Dôležité</h2><span class="impr"><small id="impN"></small><button class="impdn" id="impDn" hidden aria-label="Zobraziť vybavené"></button></span></div>
@@ -688,6 +729,11 @@ body:not([data-tab=kal]) .todayf,body:not([data-tab=kal]) .remf{display:none}
  <button class="todayf" id="gotoday">Dnes</button>
  <button class="remf" id="remBtn" hidden aria-label="Pripomienky dňa"><span class="rb">🔔</span><b id="remCnt"></b></button>
 </main>
+
+<dialog id="supDlg" aria-label="Doplnky za mesiac">
+ <h2 class="dh"><span id="supT">Doplnky</span><span class="dha"><button type="button" class="x" data-close aria-label="Zavrieť">✕</button></span></h2>
+ <div id="supV"></div>
+</dialog>
 
 <dialog id="remDlg" aria-label="Pripomienky dňa">
  <h2 class="dh"><span id="remTitle">Pripomienky</span><span class="dha"><button type="button" class="x" data-close aria-label="Zavrieť">✕</button></span></h2>
@@ -1179,7 +1225,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const okColor=c=>/^#[0-9a-fA-F]{6}$/.test(c)?c:'#9AA6B8';
 const txtOn=c=>{c=okColor(c);const r=parseInt(c.slice(1,3),16),g=parseInt(c.slice(3,5),16),b=parseInt(c.slice(5,7),16);return (r*299+g*587+b*114)/1000>150?'#1F2C3F':'#ffffff'};
 
-let invs=[],invEst=[];let notes=[],nfolds=[],nFold=null,nQ='';let deals=[],todos=[],wtab='dl',showClosed=false,editDeal=null;
+let sups=[];let invs=[],invEst=[];let notes=[],nfolds=[],nFold=null,nQ='';let deals=[],todos=[],wtab='dl',showClosed=false,editDeal=null;
 let vsub='list',per='m',items=[],events=[],set={budget:{sukr:0,firma:0},bal:{},labels:DEFLAB},sel='jedlo',scope='sukr',evLab='sukr',editEv=null,view='all',tab='home',showAll=false,cur=new Date(),selDay=today(),db=null,base='';
 cur.setDate(1);
 const ym=()=>cur.getFullYear()+'-'+pad(cur.getMonth()+1);
@@ -1192,8 +1238,8 @@ const labOf=e=>set.labels.find(l=>l.id===e.lab)||set.labels.find(l=>l.id===(e.sc
 const lstyle=e=>{const l=labOf(e);return `--lc:${okColor(l.c)};--tc:${txtOn(l.c)}`};
 
 const LK='vydavky_v1';
-const loadLocal=()=>{try{const o=JSON.parse(localStorage.getItem(LK)||'{}');items=o.items||[];events=o.events||[];deals=o.deals||[];todos=o.todos||[];notes=o.notes||[];nfolds=o.nfolds||[];invs=o.invs||[];invEst=o.invEst||[];set=normS(o.set||{budget:o.budget})}catch(e){}};
-const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify({items,events,set,deals,todos,invs,invEst,notes,nfolds}))}catch(e){alert('Telefón nemá miesto, posledná zmena sa neuložila.')}};
+const loadLocal=()=>{try{const o=JSON.parse(localStorage.getItem(LK)||'{}');items=o.items||[];events=o.events||[];deals=o.deals||[];todos=o.todos||[];notes=o.notes||[];nfolds=o.nfolds||[];invs=o.invs||[];invEst=o.invEst||[];sups=o.sups||[];set=normS(o.set||{budget:o.budget})}catch(e){}};
+const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify({items,events,set,deals,todos,invs,invEst,notes,nfolds,sups}))}catch(e){alert('Telefón nemá miesto, posledná zmena sa neuložila.')}};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 
 // ===== kalendárne pomôcky =====
@@ -1288,7 +1334,7 @@ function renderHome(){clockTick();renderImp();renderNap();renderHx();
  $('hday').textContent=cap(dd.toLocaleDateString('sk-SK',{weekday:'long'}))+', '+dd.getDate()+'. '+dd.toLocaleDateString('sk-SK',{month:'long',day:'numeric'}).replace(/^\d+\.\s*/,'');$('hmen2').innerHTML=m?(HOLM[td.slice(5)]?'🇸🇰 '+esc(m):'🎉 '+esc(m)):'';
  let st='';for(let i=0;i<30;i++){const ds=addD(td,i),d=new Date(ds+'T12:00'),ev=evOn(ds).filter(isTask),imp=ev.filter(e=>e.imp&&!isDone(e,ds)).length,open=ev.filter(e=>!isDone(e,ds)).length,mn=menOf(ds),bd=bdOf(ds),hol=evOn(ds).filter(e=>labOf(e).id==='sviatok').map(e=>e.title);
   st+=`<button class="dc${i===0?' td':''}" data-d="${ds}" role="listitem" aria-label="${esc(dlong(ds))}"><span class="wdn">${i===0?'Dnes':i===1?'Zajtra':d.toLocaleDateString('sk-SK',{weekday:'short'})}</span><span class="dn">${d.getDate()}.</span><span class="mn${HOLM[ds.slice(5)]?' h':''}">${esc(mn)}</span>${bd.map(t=>`<span class="bd">🎂 ${esc(t)}</span>`).join('')}${hol.length&&!HOLM[ds.slice(5)]&&!bd.length?`<span class="bd">🇸🇰 ${esc(hol[0])}</span>`:''}<span class="cnt">${open?`<span class="dots">${'<i></i>'.repeat(Math.min(open,4))}</span>`:''}${imp?`<span class="ri">!</span>`:''}</span></button>`}
- $('strip').innerHTML=st;
+ $('strip').innerHTML=st;drawSup();
  const ev=evOn(td).filter(isTask),dn=ev.filter(e=>isDone(e,td)).length,imp=ev.filter(e=>e.imp&&!isDone(e,td)).length,n=ev.length;
  $('ringFg').setAttribute('stroke-dasharray',(n?dn/n*113.1:0)+' 113.1');$('ringTx').textContent=dn+'/'+n;
  $('tsub').innerHTML=n?`${n} ${n===1?'úloha':n<5?'úlohy':'úloh'}${imp?` · <span class="ri">${imp} ${imp===1?'dôležitá':'dôležité'}</span>`:''}${dn===n?' · všetko hotové 🎉':''}`:'Voľný deň';
@@ -2120,6 +2166,43 @@ $('aiMic').onclick=()=>{if(!dict)return;if(micOn){dict.stop().catch(()=>{});retu
   dict.onFinal(({text})=>{base=base+text+' ';$('aiIn').value=base})}
 }catch(e){}})();
 
+// ===== doplnky: zoznam je zaznam "sup-list", kazdy den je "sup-RRRR-MM-DD" =====
+const SUP0=[{id:'omega',e:'🐟',n:'Omega 3'},{id:'vitd',e:'☀️',n:'Vitamín D'},{id:'zinok',e:'💊',n:'Zinok'},{id:'vitc',e:'🍊',n:'Vitamín C'},{id:'kreatin',e:'💪',n:'Kreatín'}];
+let supMon='',supDay='',supEd=null;
+const supList=()=>{const r=sups.find(x=>x.id==='sup-list');return r&&Array.isArray(r.list)?r.list:SUP0};
+const supRec=ds=>sups.find(x=>x.id==='sup-'+ds);
+const supPut=r=>{r.ts=Date.now();const i=sups.findIndex(x=>x.id===r.id);if(i<0)sups.push(r);else sups[i]=r;saveLocal()};
+const supFrac=ds=>{const r=supRec(ds);if(!r)return 0;const k=Object.keys(r.d||{}).length;return k?Math.min(1,k/(r.n||k)):0};
+const supTog=(ds,id)=>{const L=supList(),r=supRec(ds),d={...((r&&r.d)||{})};if(d[id])delete d[id];else d[id]=1;
+ supPut({id:'sup-'+ds,d,n:Math.max(L.length,Object.keys(d).length)});drawSup();if($('supDlg').open)drawSupM()};
+const supBtns=ds=>{const d=(supRec(ds)||{}).d||{};return supList().map(s=>`<button type="button" class="sup" data-sup="${esc(s.id)}" data-sd="${ds}" aria-pressed="${!!d[s.id]}"><i>${esc(s.e||'💊')}</i><span>${esc(s.n)}</span></button>`).join('')};
+function drawSup(){const td=today(),L=supList(),d=(supRec(td)||{}).d||{},k=L.filter(s=>d[s.id]).length,all=L.length&&k===L.length;
+ $('supL').innerHTML=supBtns(td);$('supN').textContent=all?'Hotovo ✓':k+'/'+L.length;$('supN').className=all?'ok':''}
+function drawSupM(){const td=today(),[y,m]=supMon.split('-').map(Number),last=new Date(y,m,0).getDate(),off=(new Date(y,m-1,1).getDay()+6)%7,cur=supMon===td.slice(0,7);
+ const first=sups.filter(x=>x.id!=='sup-list'&&Object.keys(x.d||{}).length).map(x=>x.id.slice(4)).sort()[0]||td;
+ let g=['Po','Ut','St','Št','Pi','So','Ne'].map(x=>`<small>${x}</small>`).join('')+'<span></span>'.repeat(off),days=0;
+ for(let i=1;i<=last;i++){const ds=supMon+'-'+pad(i),f=supFrac(ds);if(ds<=td&&ds>=first)days++;
+  g+=`<button type="button" data-sday="${ds}" class="${f===1?'full':''}${ds===supDay?' sel':''}" style="--p:${Math.round(f*100)}%" aria-label="${esc(dlong(ds))}, ${Math.round(f*100)} %"${ds>td?' disabled':''}><i>${i}</i></button>`}
+ const st=supList().map(s=>{let c=0;for(let i=1;i<=last;i++){const r=supRec(supMon+'-'+pad(i));if(r&&r.d&&r.d[s.id])c++}
+  const o=Math.max(days,c);return `<div><span>${esc(s.e||'💊')}</span><span>${esc(s.n)}</span><em>${c} z ${o} dní</em><u><i style="width:${o?c/o*100:0}%"></i></u></div>`}).join('');
+ $('supT').textContent='Doplnky';
+ $('supV').innerHTML=`<div class="supm"><button type="button" data-smv="-1" aria-label="Predošlý mesiac">‹</button><b>${cap(MN[m-1])} ${y}</b><button type="button" data-smv="1" aria-label="Ďalší mesiac"${cur?' disabled':''}>›</button></div><div class="supg">${g}</div>${supDay?`<p class="supd">${esc(cap(dlong(supDay)))}</p><div class="supl">${supBtns(supDay)}</div>`:''}<div class="sups">${st}</div><button type="button" class="addl" data-sed>Upraviť doplnky</button>`}
+function drawSupE(){$('supT').textContent='Upraviť doplnky';
+ $('supV').innerHTML=supEd.map((s,i)=>`<div class="supe"><input class="fld" data-se="${i}" value="${esc(s.e)}" aria-label="Emoji" maxlength="8"><input class="fld" data-sn="${i}" value="${esc(s.n)}" placeholder="Názov" aria-label="Názov doplnku" maxlength="24"><button type="button" data-sx="${i}" aria-label="Odstrániť ${esc(s.n)}">✕</button></div>`).join('')+'<button type="button" class="addl" data-sadd>+ Pridať doplnok</button><button type="button" class="btn" data-ssave style="width:100%;margin-top:10px;min-height:50px;border:0;border-radius:16px;background:var(--y);color:#0C1420;font-weight:700;font-size:16px">Uložiť</button>'}
+$('supL').addEventListener('click',e=>{const b=e.target.closest('[data-sup]');if(b)supTog(b.dataset.sd,b.dataset.sup)});
+$('supOpen').onclick=()=>{supDay=today();supMon=supDay.slice(0,7);supEd=null;drawSupM();$('supDlg').showModal()};
+$('supV').addEventListener('input',e=>{const t=e.target;if(t.dataset.se!=null)supEd[+t.dataset.se].e=t.value.trim();if(t.dataset.sn!=null)supEd[+t.dataset.sn].n=t.value});
+$('supV').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+ if(D.sup)return supTog(D.sd,D.sup);
+ if(D.sday){supDay=D.sday;return drawSupM()}
+ if(D.smv){const [y,m]=supMon.split('-').map(Number),d=new Date(y,m-1+ +D.smv,1);supMon=d.getFullYear()+'-'+pad(d.getMonth()+1);supDay=supMon===today().slice(0,7)?today():'';return drawSupM()}
+ if('sed'in D){supEd=supList().map(s=>({...s}));return drawSupE()}
+ if('sadd'in D){supEd.push({id:uid(),e:'💊',n:''});drawSupE();const q=$('supV').querySelectorAll('[data-sn]');return q[q.length-1].focus()}
+ if(D.sx!=null){supEd.splice(+D.sx,1);return drawSupE()}
+ if('ssave'in D){const L=supEd.map(s=>({id:s.id,e:s.e||'💊',n:s.n.trim()})).filter(s=>s.n);if(!L.length)return;supPut({id:'sup-list',list:L});
+  const r=supRec(today());if(r)supPut({...r,n:Math.max(L.length,Object.keys(r.d||{}).length)});
+  supEd=null;drawSup();drawSupM()}});
+
 // ===== štart =====
 drawCats();loadLocal();render();
 setInterval(()=>{if(tab==='kal'&&calMode!=='m'&&calMode!=='y'&&!drag)renderKal();else if(tab==='home')renderHome()},60000);
@@ -2149,7 +2232,7 @@ const autoDisk=({app,build,has,done})=>{const K='moje-apky-disk-'+app,get=()=>{t
  const top=document.createElement('section');top.className='wrap hs';top.id='zTop';document.querySelector('#t_home .hh').after(top);
  const bot=document.createElement('section');bot.className='wrap hs';$('store').before(bot);
  bot.innerHTML='<div class="card"><div class="zb"><div><b>Záloha</b><small id="zL"></small></div><button type="button" data-zb>Uložiť</button></div><button type="button" class="zl s" data-zd style="width:100%"></button><label class="zl s">Nahrať zálohu<input type="file" accept=".json,application/json" data-zr aria-label="Vybrať súbor zálohy"></label></div>';
- const pack=()=>JSON.stringify({app:'moja-apka',v:1,ts:Date.now(),items,events,set,deals,todos,invs,invEst,notes,nfolds,tables:tbLocal()});
+ const pack=()=>JSON.stringify({app:'moja-apka',v:1,ts:Date.now(),items,events,set,deals,todos,invs,invEst,notes,nfolds,sups,tables:tbLocal()});
  const disk=autoDisk({app:'moja-apka',has:have,build:async()=>pack(),done:ok=>{if(ok)mark(Date.now());show()}});
  const show=()=>{const h=have(),due=h&&last()<fri()&&!(disk.on()&&Date.now()-last()<6048e5);
   top.hidden=h&&!due;top.innerHTML=!h?'<div class="card"><div class="zb"><div><b>Vitaj v novej apke</b><small>Nahraj svoju zálohu a budeš tu mať kalendár, výdavky, prácu aj poznámky.</small></div></div><label class="zl">Nahrať zálohu<input type="file" accept=".json,application/json" data-zr aria-label="Vybrať súbor zálohy"></label></div>':due?'<div class="card zb"><div><b>Piatková záloha</b><small>Ulož si ju na Google Disk</small></div><button type="button" data-zb>Uložiť</button></div>':'';
@@ -2161,7 +2244,7 @@ const autoDisk=({app,build,has,done})=>{const K='moje-apky-disk-'+app,get=()=>{t
  // obnova: pri rovnakom zázname ostane novší, nič sa nemaže
  const merge=(a,b)=>{const m=new Map(a.map(x=>[x.id,x]));for(const x of Array.isArray(b)?b:[]){if(!x||typeof x.id!=='string'||!/^[\w-]+$/.test(x.id))continue;const o=m.get(x.id);if(!o||(x.ts||0)>(o.ts||0))m.set(x.id,x)}return[...m.values()]};
  const load=async f=>{let j;try{j=JSON.parse(await f.text())}catch(e){}if(!j||j.app!=='moja-apka')return toast('Toto nie je záloha Mojej apky');const first=!have();
-  items=merge(items,j.items);events=merge(events,j.events);deals=merge(deals,j.deals);todos=merge(todos,j.todos);notes=merge(notes,j.notes);nfolds=merge(nfolds,j.nfolds);invs=merge(invs,j.invs);if(!invEst.length&&Array.isArray(j.invEst))invEst=j.invEst;if(first)set=normS(j.set);
+  items=merge(items,j.items);events=merge(events,j.events);deals=merge(deals,j.deals);todos=merge(todos,j.todos);notes=merge(notes,j.notes);nfolds=merge(nfolds,j.nfolds);invs=merge(invs,j.invs);sups=merge(sups,j.sups);if(!invEst.length&&Array.isArray(j.invEst))invEst=j.invEst;if(first)set=normS(j.set);
   if(Array.isArray(j.tables))try{localStorage.setItem('moja-apka-tab',JSON.stringify(j.tables))}catch(e){}
   if(first)mark(+j.ts||Date.now());saveLocal();render();show();toast('Obnovené: '+(items.length+events.length+deals.length+todos.length+notes.length+invs.length)+' záznamov')};
  document.addEventListener('click',e=>{if(e.target.closest('[data-zb]'))save();if(e.target.closest('[data-zd]'))disk.open()});
