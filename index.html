@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sk" data-theme="dark" data-ver="fc1e459f96">
+<html lang="sk" data-theme="dark" data-ver="a27c1220e1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
@@ -1531,12 +1531,14 @@ $('sq').addEventListener('input',doSearch);
 const drawLabs=()=>{if(!set.labels.some(l=>l.id===evLab))evLab=set.labels[0].id;
  $('evlabs').innerHTML=set.labels.map(l=>`<button type="button" data-l="${esc(l.id)}" aria-pressed="${l.id===evLab}" style="--lc:${okColor(l.c)};--tc:${txtOn(l.c)}">${esc(l.n)}</button>`).join('')};
 $('evlabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;evLab=b.dataset.l;drawLabs()});
-const openEv=(e,date)=>{editEv=e||null;if(!e)openDs=null;$('evh').textContent=e?'Upraviť':'Nová udalosť';$('evdel').hidden=!e;$('evmsg').textContent='';
+const openEv=(e,date)=>{editEv=e||null;evLen=e&&e.time&&e.end>e.time?mins(e.end)-mins(e.time):60;if(!e)openDs=null;$('evh').textContent=e?'Upraviť':'Nová udalosť';$('evdel').hidden=!e;$('evmsg').textContent='';
  $('evtitle').value=e?e.title:'';$('evdate').value=e?e.date:(date||selDay||today());$('evtime').value=e?(e.time||''):'';$('evend').value=e?(e.end||''):'';$('evrep').value=e?(e.rep||''):'';$('evnote').value=e?(e.note||''):'';$('evaddr').value=e?(e.addr||''):'';$('evtel').value=e?(e.tel||''):'';$('evimp').checked=!!(e&&e.imp);
  $('evdone').checked=e?isDone(e,openDs||e.date):false;$('evdone').parentElement.hidden=!!(e&&e.rep&&!openDs);
  evLab=e?labOf(e).id:evLab;drawLabs();$('evrephint').hidden=!(e&&e.rep);$('evDlg').showModal();if(!e)setTimeout(()=>$('evtitle').focus(),50)};
-let openDs=null;
-$('evtime').addEventListener('change',()=>{const t=$('evtime').value;if(t&&(!$('evend').value||$('evend').value<=t))$('evend').value=hm(Math.min(mins(t)+60,1439))});
+let openDs=null,evLen=60;
+// zmena začiatku posunie aj koniec, dĺžka ostáva; dĺžku mení len ručná zmena konca
+$('evtime').addEventListener('change',()=>{const t=$('evtime').value;if(t)$('evend').value=hm(Math.min(mins(t)+evLen,1439))});
+$('evend').addEventListener('change',()=>{const t=$('evtime').value,k=$('evend').value;if(t&&k>t)evLen=mins(k)-mins(t)});
 $('evform').addEventListener('submit',async e=>{e.preventDefault();
  const t=$('evtitle').value.trim();if(!t){$('evmsg').textContent='Napíš, čo to je.';$('evtitle').focus();return}
  const lab=set.labels.find(l=>l.id===evLab)||set.labels[0];
