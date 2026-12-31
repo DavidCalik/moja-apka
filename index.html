@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sk" data-theme="dark" data-ver="454caf7b0d">
+<html lang="sk" data-theme="dark" data-ver="361ca70cbb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
@@ -1355,15 +1355,18 @@ const isTask=e=>labOf(e).id!=='sviatok'&&!isRem(e);
 let remOpen=false;
 // mesačné investovanie: karta sa riadi opakovanou udalosťou "Investuj" v kalendári
 const invEv=()=>events.filter(e=>e.rep==='m'&&/^\W*investuj/i.test(e.title)&&!(e.until&&e.until<today())).sort((a,b)=>b.date.localeCompare(a.date))[0];
-function seedInvM(){try{if(localStorage.getItem('moja-apka-invm')||!events.length)return;if(!invEv())events.push({kind:'ev',id:'investuj-mesacne',lab:'fin',scope:'sukr',title:'Investuj 📈',date:'2027-01-26',time:'19:00',end:'',rep:'m',imp:true,addr:'',tel:'',note:'Mesačná investícia',ts:Date.now()});localStorage.setItem('moja-apka-invm','1');saveLocal()}catch(e){}}
-function drawInvM(){seedInvM();const b=$('invSec'),e=invEv();b.hidden=!e;if(!e)return;const td=today();let last='',next='';
+function seedInvM(){try{if(localStorage.getItem('moja-apka-invm')||!events.length)return;if(!invEv())events.push({kind:'ev',id:'investuj-mesacne',lab:'fin',scope:'sukr',title:'Investuj 📈',date:'2027-01-26',time:'',end:'',rep:'m',imp:true,addr:'',tel:'',note:'Mesačná investícia',ts:Date.now()});localStorage.setItem('moja-apka-invm','1');saveLocal()}catch(e){}}
+function drawInvM(){seedInvM();
+ // prvá verzia mala čas 19:00, teraz je to celodenné
+ try{if(localStorage.getItem('moja-apka-invm')==='1'){const o=events.find(x=>x.id==='investuj-mesacne');if(o&&o.time==='19:00'){o.time='';o.end='';o.ts=Date.now();saveLocal()}localStorage.setItem('moja-apka-invm','2')}}catch(e){}
+ const b=$('invSec'),e=invEv();b.hidden=!e;if(!e)return;const td=today();let last='',next='';
  for(let i=0;i<62&&!last;i++){const ds=addD(td,-i);if(ds<e.date)break;if(occurs(e,ds))last=ds}
  for(let i=1;i<430&&!next;i++){const ds=addD(td,i);if(occurs(e,ds))next=ds}
  const wait=last&&!isDone(e,last),ok=!wait&&last&&last.slice(0,7)===td.slice(0,7),ds=wait||ok?last:next;if(!ds){b.hidden=true;return}
  const dd=(a,c)=>Math.round((new Date(a+'T12:00')-new Date(c+'T12:00'))/864e5),n=dd(ds,td),due=wait||(!ok&&n<=3),M=MN[+ds.slice(5,7)-1],late=-n;
  const pv=new Date(ds+'T12:00');pv.setMonth(pv.getMonth()-1);const len=Math.max(1,Math.round((new Date(ds+'T12:00')-pv)/864e5)),f=wait||ok?1:Math.min(1,Math.max(.03,1-n/len));
  const big=ok?'Hotovo ✓':wait?'Investuj':n===1?'Už zajtra':n<5?'O '+n+' dni':'O '+n+' dní';
- const sub=ok?cap(M)+' máš splnený':wait?(late?late+(late===1?' deň':late<5?' dni':' dní')+' po termíne':'Dnes'+(e.time?' o '+e.time:'')):dlong(ds).split(' ')[0].replace(/^./,c=>c.toUpperCase())+(e.time?' o '+e.time:'');
+ const sub=ok?cap(M)+' máš splnený':wait?(late?late+(late===1?' deň':late<5?' dni':' dní')+' po termíne':'Dnes, celý deň'):'Každý mesiac '+(+ds.slice(8))+'.';
  // krivka rastie s blížiacim sa dňom, bodka je dnešok
  const P=[[0,54],[9,49],[18,51],[29,41],[39,44],[51,32],[61,35],[73,23],[82,26],[93,12]],X=f*93;let k=1;while(k<P.length-1&&P[k][0]<X)k++;
  const [x0,y0]=P[k-1],[x1,y1]=P[k],Y=y0+(y1-y0)*(X-x0)/(x1-x0),pa=L=>'M'+L.map(q=>q.map(v=>+v.toFixed(2)).join(' ')).join('L'),on=[...P.slice(0,k),[X,Y]];
