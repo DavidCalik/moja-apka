@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sk" data-theme="dark" data-ver="d94e62b7a1">
+<html lang="sk" data-theme="dark" data-ver="70ad081649">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
@@ -248,7 +248,6 @@ body.desk #stripSec{margin-top:18px}
    </div>
   </section>
   <h1 hidden id="hdate"></h1><p class="menp" hidden id="hmen"></p>
-  <div class="vwrap"><div class="vcar2" id="hVerse" aria-label="Verše dňa, potiahni do strany"></div><div class="vdots2" id="hVd"></div></div>
   <button class="aibar" id="aiBar" hidden><span class="spark">✨</span><span>Povedz mi, čo zapísať…</span><span class="mic">🎤</span></button>
  </div>
 <style>
@@ -288,10 +287,21 @@ body.desk #stripSec{margin-top:18px}
 .supe .fld{margin:0}.supe .fld:first-child{text-align:center;padding-left:4px;padding-right:4px}
 .supe button{border:0;background:none;color:#ff3b30;font-size:18px}
 </style>
- <section class="wrap hs" id="supSec"><div class="supc">
-  <div class="suph"><h2>Doplnky</h2><small id="supN"></small><button type="button" class="lnk" id="supOpen">Mesiac ›</button></div>
-  <div class="supl" id="supL"></div>
+ <section class="wrap hs" id="daySec"><div class="dayc">
+  <button class="dayh" id="htodayBtn"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="rbg" cx="22" cy="22" r="18"/><circle class="rfg" id="ringFg" cx="22" cy="22" r="18" stroke-dasharray="0 113.1"/><text x="22" y="26" text-anchor="middle" id="ringTx">0/0</text></svg><span class="ttx"><b>Dnešné úlohy</b><span id="tsub"></span></span><span class="chev" aria-hidden="true">›</span></button>
+  <div id="dayL"></div>
+  <div id="hremSec" hidden>
+   <button class="remtg" id="hremTg" aria-expanded="false" aria-controls="hrem"><span>🔔</span><span class="rn" id="hremN"></span><span class="rprev" id="hremPrev"></span><span class="chev">⌄</span></button>
+   <div class="remlist" id="hrem" hidden></div>
+  </div>
+  <div class="dsup" id="supSec">
+   <div class="suph"><h2>Doplnky</h2><small id="supN"></small><button type="button" class="lnk" id="supOpen">Mesiac ›</button></div>
+   <div class="supl" id="supL"></div>
+  </div>
  </div></section>
+ <section class="wrap hs" id="verSec">
+  <div class="vwrap"><div class="vcar2" id="hVerse" aria-label="Verše dňa, potiahni do strany"></div><div class="vdots2" id="hVd"></div></div>
+ </section>
  <section class="wrap hs" id="impSec">
   <div class="impc">
    <div class="imph"><h2><span class="impi">!</span>Dôležité</h2><span class="impr"><small id="impN"></small><button class="impdn" id="impDn" hidden aria-label="Zobraziť vybavené"></button></span></div>
@@ -308,15 +318,6 @@ body.desk #stripSec{margin-top:18px}
    <div class="imph"><h2><span class="napi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></span>Dávidove nápady</h2><button class="lnk" id="napAll">Otvoriť ›</button></div>
    <div id="napL"></div>
    <form class="addrow" id="napForm"><input placeholder="+ dopísať nápad…" enterkeyhint="done" lang="sk" aria-label="Nový nápad"><button aria-label="Pridať">+</button></form>
-  </div>
- </section>
- <section class="wrap hs">
-  <div class="card tcard">
-   <button class="tmain" id="htodayBtn"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="rbg" cx="22" cy="22" r="18"/><circle class="rfg" id="ringFg" cx="22" cy="22" r="18" stroke-dasharray="0 113.1"/><text x="22" y="26" text-anchor="middle" id="ringTx">0/0</text></svg><span class="ttx"><b>Dnes</b><span id="tsub"></span></span><span class="chev">›</span></button>
-   <div id="hremSec" hidden>
-    <button class="remtg" id="hremTg" aria-expanded="false" aria-controls="hrem"><span>🔔</span><span class="rn" id="hremN"></span><span class="rprev" id="hremPrev"></span><span class="chev">⌄</span></button>
-    <div class="remlist" id="hrem" hidden></div>
-   </div>
   </div>
  </section>
  <section class="wrap hs" id="hxSec"><button class="hx" id="hx"></button></section>
@@ -1101,6 +1102,40 @@ body.desk .hero .fd{width:52px;height:70px;font-size:50px;border-radius:12px}
 .hero .hmen2{font-size:13px}
 body.desk .hero .fd{max-width:90px;height:110px;font-size:82px}
 .dc .dn{color:#fff}.dc.td .dn{color:#0C1420}#napAll{color:#18253A!important}
+
+/* domov v3: dnešok hneď pod hodinami */
+.hero{padding:14px 14px 12px}
+.hero .fd{height:72px;font-size:54px;max-width:62px;border-radius:12px}
+.hero .fcol{font-size:36px}
+.hero .hclk small{font-size:16px;padding-bottom:2px}
+.hero .hstrip{margin-top:12px;padding-top:12px}
+body:not(.desk) .hero .shd{display:none}
+.dayc{background:var(--card);border-radius:22px;padding:6px 14px 16px;box-shadow:0 8px 24px #0003}
+.dayh{width:100%;border:0;background:none;color:var(--ink);display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;text-align:start;cursor:pointer}
+.dayh .ring{width:58px;height:58px}
+.dt{display:flex;align-items:center;border-top:1px solid var(--line);min-height:52px}
+.dt .dck{flex:none;width:44px;height:52px;border:0;background:none;padding:0;display:grid;place-items:center start;cursor:pointer}
+.dt .dck i{width:28px;height:28px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;font:900 15px Inter,sans-serif;color:#fff;box-sizing:border-box}
+.dt.on .dck i{background:#1E9E4A;border-color:#1E9E4A}
+.dt.im .dck i{border-color:#FF5A2B}
+.dt .dtt{flex:1;min-width:0;border:0;background:none;color:var(--ink);text-align:start;font:500 16px/1.35 Inter,sans-serif;padding:8px 0;min-height:52px;overflow-wrap:anywhere;cursor:pointer}
+.dt .dtm{flex:none;padding-left:10px;font:700 14px Inter,sans-serif;color:var(--y)}
+.dt.on .dtt{color:var(--mut);text-decoration:line-through}.dt.on .dtm{color:var(--mut)}
+.dmore{display:flex;gap:18px;border-top:1px solid var(--line)}
+.dmore button{border:0;background:none;color:var(--mut);font:600 14px Inter,sans-serif;min-height:44px;padding:0;cursor:pointer}
+.dmore button.y{color:var(--lk)}
+.dayc .remtg{padding:12px 0}.dayc .remlist{padding:0 0 8px}
+.dsup{border-top:1px solid var(--line);padding-top:6px}
+.dsup .suph{margin-bottom:8px}
+#verSec .vwrap{margin-top:0}
+body.desk #t_home{row-gap:20px;grid-template-rows:auto auto 1fr}
+body.desk #daySec{grid-column:1;grid-row:2/span 2}
+body.desk #verSec{grid-column:2;grid-row:2}
+body.desk #impSec{grid-column:2;grid-row:3}
+body.desk #napSec{grid-column:1;grid-row:4}
+body.desk #hxSec{grid-column:2;grid-row:4}
+body.desk #zTop{grid-column:1/-1}
+body.desk .hero .fd{max-width:80px;height:94px;font-size:70px}
 </style>
 <button class="fab" id="fab" aria-label="Nový výdavok"><span>+</span> €</button>
 <button class="aif" id="aiFab" hidden aria-label="Asistent">✨</button>
@@ -1310,7 +1345,11 @@ const menOf=ds=>MEN[ds.slice(5)]||'';
 const bdOf=ds=>evOn(ds).filter(e=>e.rep==='y'&&/narod|meniny/i.test(e.title)).map(e=>e.title);
 const isRem=e=>labOf(e).id==='pripom';
 const isTask=e=>labOf(e).id!=='sviatok'&&!isRem(e);
-let remOpen=false;
+let remOpen=false,dayAll=false,dayDn=false;
+const dayRow=(e,td)=>{const d=isDone(e,td);return `<div class="dt${d?' on':''}${e.imp&&!d?' im':''}"><button class="dck" data-ck="${esc(e.id)}" data-ds="${td}" role="checkbox" aria-checked="${d}" aria-label="Hotovo: ${esc(e.title)}"><i>${d?'✓':''}</i></button><button class="dtt" data-ev="${esc(e.id)}" data-ds="${td}">${e.imp&&!d?'<span class="ri">!</span> ':''}${esc(e.title)}</button>${e.time?`<span class="dtm">${esc(e.time)}</span>`:''}</div>`};
+function drawDay(){const td=today(),L=evOn(td).filter(isTask),o=L.filter(e=>!isDone(e,td)),dn=L.filter(e=>isDone(e,td)),lim=o.length>5&&!dayAll?4:o.length;
+ $('dayL').innerHTML=o.slice(0,lim).map(e=>dayRow(e,td)).join('')+(o.length>5||dn.length?`<div class="dmore">${o.length>5?`<button type="button" class="y" data-dall>${dayAll?'Zobraziť menej':'Ďalšie: '+(o.length-lim)}</button>`:''}${dn.length?`<button type="button" data-ddn aria-expanded="${dayDn}">✓ Hotové (${dn.length}) ${dayDn?'▴':'▾'}</button>`:''}</div>`:'')+(dayDn?dn.map(e=>dayRow(e,td)).join(''):'')}
+$('dayL').addEventListener('click',e=>{if(e.target.closest('[data-dall]')){dayAll=!dayAll;drawDay()}else if(e.target.closest('[data-ddn]')){dayDn=!dayDn;drawDay()}});
 function clockTick(){const d=new Date();if(!$('fd0'))return;const t=String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0');for(let i=0;i<4;i++){const el=$('fd'+i);if(el.dataset.v!==t[i]){if(el.dataset.v){el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');const v=t[i];setTimeout(()=>el.textContent=v,200)}else el.textContent=t[i];el.dataset.v=t[i]}}$('hSec').textContent=String(d.getSeconds()).padStart(2,'0');$('hClk').setAttribute('aria-label','Čas '+t.slice(0,2)+':'+t.slice(2))}
 setInterval(()=>{if(tab==='home'&&!document.hidden)clockTick()},1000);
 $('vcar').addEventListener('scroll',()=>{const c=$('vcar'),i=Math.round(c.scrollLeft/Math.max(1,c.clientWidth));[...$('vdots').children].forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
@@ -1334,7 +1373,7 @@ function renderHome(){clockTick();renderImp();renderNap();renderHx();
  $('hday').textContent=cap(dd.toLocaleDateString('sk-SK',{weekday:'long'}))+', '+dd.getDate()+'. '+dd.toLocaleDateString('sk-SK',{month:'long',day:'numeric'}).replace(/^\d+\.\s*/,'');$('hmen2').innerHTML=m?(HOLM[td.slice(5)]?'🇸🇰 '+esc(m):'🎉 '+esc(m)):'';
  let st='';for(let i=0;i<30;i++){const ds=addD(td,i),d=new Date(ds+'T12:00'),ev=evOn(ds).filter(isTask),imp=ev.filter(e=>e.imp&&!isDone(e,ds)).length,open=ev.filter(e=>!isDone(e,ds)).length,mn=menOf(ds),bd=bdOf(ds),hol=evOn(ds).filter(e=>labOf(e).id==='sviatok').map(e=>e.title);
   st+=`<button class="dc${i===0?' td':''}" data-d="${ds}" role="listitem" aria-label="${esc(dlong(ds))}"><span class="wdn">${i===0?'Dnes':i===1?'Zajtra':d.toLocaleDateString('sk-SK',{weekday:'short'})}</span><span class="dn">${d.getDate()}.</span><span class="mn${HOLM[ds.slice(5)]?' h':''}">${esc(mn)}</span>${bd.map(t=>`<span class="bd">🎂 ${esc(t)}</span>`).join('')}${hol.length&&!HOLM[ds.slice(5)]&&!bd.length?`<span class="bd">🇸🇰 ${esc(hol[0])}</span>`:''}<span class="cnt">${open?`<span class="dots">${'<i></i>'.repeat(Math.min(open,4))}</span>`:''}${imp?`<span class="ri">!</span>`:''}</span></button>`}
- $('strip').innerHTML=st;drawSup();
+ $('strip').innerHTML=st;drawSup();drawDay();
  const ev=evOn(td).filter(isTask),dn=ev.filter(e=>isDone(e,td)).length,imp=ev.filter(e=>e.imp&&!isDone(e,td)).length,n=ev.length;
  $('ringFg').setAttribute('stroke-dasharray',(n?dn/n*113.1:0)+' 113.1');$('ringTx').textContent=dn+'/'+n;
  $('tsub').innerHTML=n?`${n} ${n===1?'úloha':n<5?'úlohy':'úloh'}${imp?` · <span class="ri">${imp} ${imp===1?'dôležitá':'dôležité'}</span>`:''}${dn===n?' · všetko hotové 🎉':''}`:'Voľný deň';
@@ -2229,13 +2268,13 @@ const autoDisk=({app,build,has,done})=>{const K='moje-apky-disk-'+app,get=()=>{t
  const have=()=>items.length+events.length+deals.length+todos.length+notes.length+invs.length>0;
  const fri=()=>{const d=new Date();d.setHours(10,0,0,0);d.setDate(d.getDate()-(d.getDay()+2)%7);return +d>Date.now()?+d-6048e5:+d};
  const css=document.createElement('style');css.textContent='.zb{display:flex;align-items:center;gap:12px}.zb div{flex:1}.zb b{display:block;font:700 17px "Space Grotesk"}.zb small{display:block;font-size:13px;color:var(--mut);line-height:1.4}.zb button,.zl{border:0;border-radius:14px;min-height:46px;padding:0 18px;font-weight:700;background:var(--y);color:#0C1420}.zl{position:relative;overflow:hidden;display:grid;place-items:center;margin-top:12px}.zl.s{background:var(--bg);color:var(--ink);margin-top:10px}.zl input{position:absolute;inset:0;opacity:0;font-size:0;width:100%;height:100%;cursor:pointer}';document.head.append(css);
- const top=document.createElement('section');top.className='wrap hs';top.id='zTop';document.querySelector('#t_home .hh').after(top);
+ const top=document.createElement('section');top.className='wrap hs';top.id='zTop';
  const bot=document.createElement('section');bot.className='wrap hs';$('store').before(bot);
  bot.innerHTML='<div class="card"><div class="zb"><div><b>Záloha</b><small id="zL"></small></div><button type="button" data-zb>Uložiť</button></div><button type="button" class="zl s" data-zd style="width:100%"></button><label class="zl s">Nahrať zálohu<input type="file" accept=".json,application/json" data-zr aria-label="Vybrať súbor zálohy"></label></div>';
  const pack=()=>JSON.stringify({app:'moja-apka',v:1,ts:Date.now(),items,events,set,deals,todos,invs,invEst,notes,nfolds,sups,tables:tbLocal()});
  const disk=autoDisk({app:'moja-apka',has:have,build:async()=>pack(),done:ok=>{if(ok)mark(Date.now());show()}});
  const show=()=>{const h=have(),due=h&&last()<fri()&&!(disk.on()&&Date.now()-last()<6048e5);
-  top.hidden=h&&!due;top.innerHTML=!h?'<div class="card"><div class="zb"><div><b>Vitaj v novej apke</b><small>Nahraj svoju zálohu a budeš tu mať kalendár, výdavky, prácu aj poznámky.</small></div></div><label class="zl">Nahrať zálohu<input type="file" accept=".json,application/json" data-zr aria-label="Vybrať súbor zálohy"></label></div>':due?'<div class="card zb"><div><b>Piatková záloha</b><small>Ulož si ju na Google Disk</small></div><button type="button" data-zb>Uložiť</button></div>':'';
+  (h?$('daySec'):document.querySelector('#t_home .hh')).after(top);top.hidden=h&&!due;top.innerHTML=!h?'<div class="card"><div class="zb"><div><b>Vitaj v novej apke</b><small>Nahraj svoju zálohu a budeš tu mať kalendár, výdavky, prácu aj poznámky.</small></div></div><label class="zl">Nahrať zálohu<input type="file" accept=".json,application/json" data-zr aria-label="Vybrať súbor zálohy"></label></div>':due?'<div class="card zb"><div><b>Piatková záloha</b><small>Ulož si ju na Google Disk</small></div><button type="button" data-zb>Uložiť</button></div>':'';
   bot.querySelector('[data-zd]').textContent=disk.on()?'☁️ Na Disk automaticky: zapnuté':'☁️ Zapnúť automaticky na Disk';
   $('zL').textContent=last()?'Naposledy '+new Date(last()).toLocaleDateString('sk-SK',{day:'numeric',month:'long'}):'Dáta sú len v tomto telefóne'};
  const save=async()=>{const n='moja-apka-'+today()+'.json',f=new File([pack()],n,{type:'application/json'});
