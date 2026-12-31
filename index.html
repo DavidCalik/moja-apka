@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sk" data-theme="dark" data-ver="8eb0426d8e">
+<html lang="sk" data-theme="dark" data-ver="454caf7b0d">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
@@ -1117,19 +1117,24 @@ body:not(.desk) .hero .shd{display:none}
 .dsup{border-top:1px solid var(--line);padding-top:6px}
 .dsup .suph{margin-bottom:8px}
 #verSec .vwrap{margin-top:0}
-.minv{background:var(--card);border-radius:22px;padding:14px;box-shadow:0 8px 24px #0003}
-.minv .mt{display:flex;align-items:center;gap:12px}
-.minv .mi{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--bg);color:var(--y)}
-.minv .mi svg{width:24px;height:24px}
-.minv .mx{flex:1;min-width:0}.minv .mx b{display:block;font:700 18px/1.25 "Space Grotesk",Inter,sans-serif}.minv .mx span{display:block;font-size:14px;line-height:1.35;color:var(--mut);margin-top:2px}
-.minv .mb{flex:none;border:0;border-radius:14px;min-height:46px;padding:0 16px;font:700 15px Inter,sans-serif;background:var(--bg);color:var(--ink);cursor:pointer}
-.minv .mm{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin-top:14px}
-.minv .mm i{font:600 12px/1 Inter,sans-serif;color:var(--mut);text-align:center;display:grid;gap:6px}
-.minv .mm i::before{content:"";height:7px;border-radius:4px;background:var(--line)}
-.minv .mm i.ok::before{background:#1E9E4A}.minv .mm i.cur{color:var(--ink);font-weight:800}
+.minv{position:relative;overflow:hidden;border-radius:22px;padding:16px 14px 0;background:radial-gradient(120% 100% at 100% 100%,#F9DC051f,transparent 60%),var(--card);box-shadow:0 8px 24px #0003}
+.minv .mt{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+.minv .ml{flex:none;width:66px;border:0;padding:0;border-radius:16px;overflow:hidden;background:#fff;color:#0C1420;box-shadow:0 8px 18px #0005;cursor:pointer;text-align:center}
+.minv .ml small{display:block;background:var(--y);font:800 12px/24px Inter,sans-serif}
+.minv .ml b{display:block;font:700 34px/46px "Space Grotesk",Inter,sans-serif}
+.minv .mx{flex:1;min-width:0}.minv .mx span{display:block;font-size:14px;line-height:1.35;color:var(--mut)}
+.minv .mx b{display:block;font:700 24px/1.15 "Space Grotesk",Inter,sans-serif;margin:1px 0 3px}
+.minv .mb{flex:none;border:0;border-radius:14px;min-height:48px;padding:0 16px;font:700 16px Inter,sans-serif;background:var(--bg);color:var(--ink);cursor:pointer}
+.minv .mg{position:relative;height:64px;margin:4px -14px 0;color:var(--y)}
+.minv .mg svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.minv .mg path{vector-effect:non-scaling-stroke;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.minv .mg .g0{stroke:var(--line);stroke-width:2.5;stroke-dasharray:2 7}.minv .mg .g1{stroke:currentColor;stroke-width:3.5}.minv .mg .g2{fill:currentColor;opacity:.13}
+.minv .mg i{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 5px color-mix(in srgb,currentColor 25%,transparent),0 0 16px currentColor}
 .minv.due{background:var(--y);color:#0C1420;box-shadow:0 0 0 4px #F9DC0533,0 0 28px #F9DC0566}
-.minv.due .mi{background:#0C1420}.minv.due .mx span{color:#0C1420cc}.minv.due .mb{background:#0C1420;color:#fff}
-.minv.due .mm i{color:#0C1420b3}.minv.due .mm i::before{background:#0C142026}.minv.due .mm i.ok::before{background:#14752F}.minv.due .mm i.cur{color:#0C1420}
+.minv.due .mx span{color:#0C1420cc}.minv.due .mb{background:#0C1420;color:#fff}.minv.due .ml small{background:#0C1420;color:var(--y)}
+.minv.due .mg{color:#0C1420}.minv.due .mg .g0{stroke:#0C142040}
+.minv.ok .mg{color:#3CC46B}.minv.ok .ml small{background:#1E9E4A;color:#fff}
+@media (prefers-reduced-motion:no-preference){.minv.due .mg i{animation:mpul 1.6s ease-in-out infinite}@keyframes mpul{50%{transform:scale(1.35)}}}
 body.desk #t_home{row-gap:20px;grid-template-rows:auto auto 1fr}
 body.desk #daySec{grid-column:1;grid-row:2/span 2}
 body.desk #verSec{grid-column:2;grid-row:2}
@@ -1354,11 +1359,15 @@ function seedInvM(){try{if(localStorage.getItem('moja-apka-invm')||!events.lengt
 function drawInvM(){seedInvM();const b=$('invSec'),e=invEv();b.hidden=!e;if(!e)return;const td=today();let last='',next='';
  for(let i=0;i<62&&!last;i++){const ds=addD(td,-i);if(ds<e.date)break;if(occurs(e,ds))last=ds}
  for(let i=1;i<430&&!next;i++){const ds=addD(td,i);if(occurs(e,ds))next=ds}
- const D=ds=>+ds.slice(8)+'. '+new Date(ds+'T12:00').toLocaleDateString('sk-SK',{day:'numeric',month:'long'}).replace(/^\d+\.\s*/,''),wait=last&&!isDone(e,last),ds=wait?last:next,n=ds?Math.round((new Date(ds+'T12:00')-new Date(td+'T12:00'))/864e5):0,due=wait||n<=3;
- const y=(ds||td).slice(0,4),dn=new Set(Object.keys(e.doneOn||{}).filter(k=>e.doneOn[k]).map(k=>k.slice(0,7)));
- const sub=!ds?'':wait?(last===td?'Dnes je ten deň':'Čaká od '+D(last)):(last&&isDone(e,last)?'Hotovo ✓ · ďalšie ':'Najbližšie ')+D(ds)+(n===1?' · zajtra':n<5?' · o '+n+' dni':' · o '+n+' dní');
- const tk=wait?last:last&&isDone(e,last)?last:'';
- b.innerHTML=`<div class="minv${due?' due':''}"><div class="mt"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><div class="mx"><b>${wait?'Čas investovať':'Investovanie'}</b><span>${esc(sub)}</span></div>${wait?`<button type="button" class="mb" data-ck="${esc(e.id)}" data-ds="${tk}">Hotovo</button>`:tk?`<button type="button" class="mb" data-ck="${esc(e.id)}" data-ds="${tk}">Vrátiť</button>`:`<button type="button" class="mb" data-ev="${esc(e.id)}" data-ds="${ds}">Upraviť</button>`}</div><div class="mm" role="img" aria-label="Investované mesiace v roku ${y}">${'JFMAMJJASOND'.split('').map((l,i)=>{const k=y+'-'+pad(i+1);return `<i class="${dn.has(k)?'ok':''}${(ds||td).startsWith(k)?' cur':''}">${l}</i>`}).join('')}</div></div>`}
+ const wait=last&&!isDone(e,last),ok=!wait&&last&&last.slice(0,7)===td.slice(0,7),ds=wait||ok?last:next;if(!ds){b.hidden=true;return}
+ const dd=(a,c)=>Math.round((new Date(a+'T12:00')-new Date(c+'T12:00'))/864e5),n=dd(ds,td),due=wait||(!ok&&n<=3),M=MN[+ds.slice(5,7)-1],late=-n;
+ const pv=new Date(ds+'T12:00');pv.setMonth(pv.getMonth()-1);const len=Math.max(1,Math.round((new Date(ds+'T12:00')-pv)/864e5)),f=wait||ok?1:Math.min(1,Math.max(.03,1-n/len));
+ const big=ok?'Hotovo ✓':wait?'Investuj':n===1?'Už zajtra':n<5?'O '+n+' dni':'O '+n+' dní';
+ const sub=ok?cap(M)+' máš splnený':wait?(late?late+(late===1?' deň':late<5?' dni':' dní')+' po termíne':'Dnes'+(e.time?' o '+e.time:'')):dlong(ds).split(' ')[0].replace(/^./,c=>c.toUpperCase())+(e.time?' o '+e.time:'');
+ // krivka rastie s blížiacim sa dňom, bodka je dnešok
+ const P=[[0,54],[9,49],[18,51],[29,41],[39,44],[51,32],[61,35],[73,23],[82,26],[93,12]],X=f*93;let k=1;while(k<P.length-1&&P[k][0]<X)k++;
+ const [x0,y0]=P[k-1],[x1,y1]=P[k],Y=y0+(y1-y0)*(X-x0)/(x1-x0),pa=L=>'M'+L.map(q=>q.map(v=>+v.toFixed(2)).join(' ')).join('L'),on=[...P.slice(0,k),[X,Y]];
+ b.innerHTML=`<div class="minv${due?' due':ok?' ok':''}"><div class="mt"><button type="button" class="ml" data-ev="${esc(e.id)}" data-ds="${ds}" aria-label="Upraviť termín, ${esc(dlong(ds))}"><small>${cap(M)}</small><b>${+ds.slice(8)}</b></button><div class="mx"><span>Investovanie</span><b>${big}</b><span>${esc(sub)}</span></div>${wait||ok?`<button type="button" class="mb" data-ck="${esc(e.id)}" data-ds="${ds}">${ok?'Vrátiť':'Hotovo'}</button>`:''}</div><div class="mg" aria-hidden="true"><svg viewBox="0 0 100 64" preserveAspectRatio="none"><path class="g0" d="${pa(P)}"/><path class="g2" d="${pa(on)}L${X.toFixed(2)} 64L0 64Z"/><path class="g1" d="${pa(on)}"/></svg><i style="left:${X.toFixed(2)}%;top:${Y.toFixed(1)}px"></i></div></div>`}
 function clockTick(){const d=new Date();if(!$('fd0'))return;const t=String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0');for(let i=0;i<4;i++){const el=$('fd'+i);if(el.dataset.v!==t[i]){if(el.dataset.v){el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');const v=t[i];setTimeout(()=>el.textContent=v,200)}else el.textContent=t[i];el.dataset.v=t[i]}}$('hSec').textContent=String(d.getSeconds()).padStart(2,'0');$('hClk').setAttribute('aria-label','Čas '+t.slice(0,2)+':'+t.slice(2))}
 setInterval(()=>{if(tab==='home'&&!document.hidden)clockTick()},1000);
 $('vcar').addEventListener('scroll',()=>{const c=$('vcar'),i=Math.round(c.scrollLeft/Math.max(1,c.clientWidth));[...$('vdots').children].forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
