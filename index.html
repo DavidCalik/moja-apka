@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sk" data-theme="dark" data-ver="70ad081649">
+<html lang="sk" data-theme="dark" data-ver="33cf40526b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
@@ -289,7 +289,6 @@ body.desk #stripSec{margin-top:18px}
 </style>
  <section class="wrap hs" id="daySec"><div class="dayc">
   <button class="dayh" id="htodayBtn"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="rbg" cx="22" cy="22" r="18"/><circle class="rfg" id="ringFg" cx="22" cy="22" r="18" stroke-dasharray="0 113.1"/><text x="22" y="26" text-anchor="middle" id="ringTx">0/0</text></svg><span class="ttx"><b>Dnešné úlohy</b><span id="tsub"></span></span><span class="chev" aria-hidden="true">›</span></button>
-  <div id="dayL"></div>
   <div id="hremSec" hidden>
    <button class="remtg" id="hremTg" aria-expanded="false" aria-controls="hrem"><span>🔔</span><span class="rn" id="hremN"></span><span class="rprev" id="hremPrev"></span><span class="chev">⌄</span></button>
    <div class="remlist" id="hrem" hidden></div>
@@ -1113,17 +1112,6 @@ body:not(.desk) .hero .shd{display:none}
 .dayc{background:var(--card);border-radius:22px;padding:6px 14px 16px;box-shadow:0 8px 24px #0003}
 .dayh{width:100%;border:0;background:none;color:var(--ink);display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;text-align:start;cursor:pointer}
 .dayh .ring{width:58px;height:58px}
-.dt{display:flex;align-items:center;border-top:1px solid var(--line);min-height:52px}
-.dt .dck{flex:none;width:44px;height:52px;border:0;background:none;padding:0;display:grid;place-items:center start;cursor:pointer}
-.dt .dck i{width:28px;height:28px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;font:900 15px Inter,sans-serif;color:#fff;box-sizing:border-box}
-.dt.on .dck i{background:#1E9E4A;border-color:#1E9E4A}
-.dt.im .dck i{border-color:#FF5A2B}
-.dt .dtt{flex:1;min-width:0;border:0;background:none;color:var(--ink);text-align:start;font:500 16px/1.35 Inter,sans-serif;padding:8px 0;min-height:52px;overflow-wrap:anywhere;cursor:pointer}
-.dt .dtm{flex:none;padding-left:10px;font:700 14px Inter,sans-serif;color:var(--y)}
-.dt.on .dtt{color:var(--mut);text-decoration:line-through}.dt.on .dtm{color:var(--mut)}
-.dmore{display:flex;gap:18px;border-top:1px solid var(--line)}
-.dmore button{border:0;background:none;color:var(--mut);font:600 14px Inter,sans-serif;min-height:44px;padding:0;cursor:pointer}
-.dmore button.y{color:var(--lk)}
 .dayc .remtg{padding:12px 0}.dayc .remlist{padding:0 0 8px}
 .dsup{border-top:1px solid var(--line);padding-top:6px}
 .dsup .suph{margin-bottom:8px}
@@ -1345,11 +1333,7 @@ const menOf=ds=>MEN[ds.slice(5)]||'';
 const bdOf=ds=>evOn(ds).filter(e=>e.rep==='y'&&/narod|meniny/i.test(e.title)).map(e=>e.title);
 const isRem=e=>labOf(e).id==='pripom';
 const isTask=e=>labOf(e).id!=='sviatok'&&!isRem(e);
-let remOpen=false,dayAll=false,dayDn=false;
-const dayRow=(e,td)=>{const d=isDone(e,td);return `<div class="dt${d?' on':''}${e.imp&&!d?' im':''}"><button class="dck" data-ck="${esc(e.id)}" data-ds="${td}" role="checkbox" aria-checked="${d}" aria-label="Hotovo: ${esc(e.title)}"><i>${d?'✓':''}</i></button><button class="dtt" data-ev="${esc(e.id)}" data-ds="${td}">${e.imp&&!d?'<span class="ri">!</span> ':''}${esc(e.title)}</button>${e.time?`<span class="dtm">${esc(e.time)}</span>`:''}</div>`};
-function drawDay(){const td=today(),L=evOn(td).filter(isTask),o=L.filter(e=>!isDone(e,td)),dn=L.filter(e=>isDone(e,td)),lim=o.length>5&&!dayAll?4:o.length;
- $('dayL').innerHTML=o.slice(0,lim).map(e=>dayRow(e,td)).join('')+(o.length>5||dn.length?`<div class="dmore">${o.length>5?`<button type="button" class="y" data-dall>${dayAll?'Zobraziť menej':'Ďalšie: '+(o.length-lim)}</button>`:''}${dn.length?`<button type="button" data-ddn aria-expanded="${dayDn}">✓ Hotové (${dn.length}) ${dayDn?'▴':'▾'}</button>`:''}</div>`:'')+(dayDn?dn.map(e=>dayRow(e,td)).join(''):'')}
-$('dayL').addEventListener('click',e=>{if(e.target.closest('[data-dall]')){dayAll=!dayAll;drawDay()}else if(e.target.closest('[data-ddn]')){dayDn=!dayDn;drawDay()}});
+let remOpen=false;
 function clockTick(){const d=new Date();if(!$('fd0'))return;const t=String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0');for(let i=0;i<4;i++){const el=$('fd'+i);if(el.dataset.v!==t[i]){if(el.dataset.v){el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');const v=t[i];setTimeout(()=>el.textContent=v,200)}else el.textContent=t[i];el.dataset.v=t[i]}}$('hSec').textContent=String(d.getSeconds()).padStart(2,'0');$('hClk').setAttribute('aria-label','Čas '+t.slice(0,2)+':'+t.slice(2))}
 setInterval(()=>{if(tab==='home'&&!document.hidden)clockTick()},1000);
 $('vcar').addEventListener('scroll',()=>{const c=$('vcar'),i=Math.round(c.scrollLeft/Math.max(1,c.clientWidth));[...$('vdots').children].forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
@@ -1373,10 +1357,10 @@ function renderHome(){clockTick();renderImp();renderNap();renderHx();
  $('hday').textContent=cap(dd.toLocaleDateString('sk-SK',{weekday:'long'}))+', '+dd.getDate()+'. '+dd.toLocaleDateString('sk-SK',{month:'long',day:'numeric'}).replace(/^\d+\.\s*/,'');$('hmen2').innerHTML=m?(HOLM[td.slice(5)]?'🇸🇰 '+esc(m):'🎉 '+esc(m)):'';
  let st='';for(let i=0;i<30;i++){const ds=addD(td,i),d=new Date(ds+'T12:00'),ev=evOn(ds).filter(isTask),imp=ev.filter(e=>e.imp&&!isDone(e,ds)).length,open=ev.filter(e=>!isDone(e,ds)).length,mn=menOf(ds),bd=bdOf(ds),hol=evOn(ds).filter(e=>labOf(e).id==='sviatok').map(e=>e.title);
   st+=`<button class="dc${i===0?' td':''}" data-d="${ds}" role="listitem" aria-label="${esc(dlong(ds))}"><span class="wdn">${i===0?'Dnes':i===1?'Zajtra':d.toLocaleDateString('sk-SK',{weekday:'short'})}</span><span class="dn">${d.getDate()}.</span><span class="mn${HOLM[ds.slice(5)]?' h':''}">${esc(mn)}</span>${bd.map(t=>`<span class="bd">🎂 ${esc(t)}</span>`).join('')}${hol.length&&!HOLM[ds.slice(5)]&&!bd.length?`<span class="bd">🇸🇰 ${esc(hol[0])}</span>`:''}<span class="cnt">${open?`<span class="dots">${'<i></i>'.repeat(Math.min(open,4))}</span>`:''}${imp?`<span class="ri">!</span>`:''}</span></button>`}
- $('strip').innerHTML=st;drawSup();drawDay();
+ $('strip').innerHTML=st;drawSup();
  const ev=evOn(td).filter(isTask),dn=ev.filter(e=>isDone(e,td)).length,imp=ev.filter(e=>e.imp&&!isDone(e,td)).length,n=ev.length;
  $('ringFg').setAttribute('stroke-dasharray',(n?dn/n*113.1:0)+' 113.1');$('ringTx').textContent=dn+'/'+n;
- $('tsub').innerHTML=n?`${n} ${n===1?'úloha':n<5?'úlohy':'úloh'}${imp?` · <span class="ri">${imp} ${imp===1?'dôležitá':'dôležité'}</span>`:''}${dn===n?' · všetko hotové 🎉':''}`:'Voľný deň';
+ $('tsub').innerHTML=n?`${dn===n?'Všetko hotové 🎉':dn+' z '+n+' hotové'}${imp?` · <span class="ri">${imp} ${imp===1?'dôležitá':'dôležité'}</span>`:''}`:'Voľný deň';
  const RL=evOn(td).filter(isRem);$('hremSec').hidden=!RL.length;
  $('hremN').textContent=RL.length+(RL.length===1?' pripomienka':RL.length<5?' pripomienky':' pripomienok');
  $('hremPrev').textContent=RL.map(e=>e.title).join(' · ');
