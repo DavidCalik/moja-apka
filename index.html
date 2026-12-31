@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="sk" data-theme="dark" data-ver="d2370e2475">
+<html lang="sk" data-theme="dark" data-ver="39587017df">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
@@ -1364,7 +1364,8 @@ let remOpen=false;
 // "Nezabudni": zoznam na odklikávanie úplne hore, po vymazaní karta zmizne
 const zabL=()=>todos.filter(t=>t.g==='zab').sort((a,b)=>a.ts-b.ts);
 function seedZab(){try{if(localStorage.getItem('moja-apka-zab')||!(events.length+items.length))return;['Nabíjačka (máš za TV)','Notebook','Myška','Okuliare','Obal','AirPods'].forEach((t,i)=>{if(!todos.some(x=>x.id==='zab1-'+i))todos.push({kind:'todo',g:'zab',id:'zab1-'+i,t,done:false,ts:Date.now()+i})});localStorage.setItem('moja-apka-zab','1');saveLocal()}catch(e){}}
-function drawZab(){seedZab();const b=$('zabSec'),L=zabL(),d=L.filter(t=>t.done).length,all=d===L.length;b.hidden=!L.length;if(!L.length){b.innerHTML='';return}b.classList.toggle('all',all);const old=b.querySelector('input'),v=old?old.value:'',fo=old&&document.activeElement===old;
+function seedZab2(){try{if(localStorage.getItem('moja-apka-zab2')||!localStorage.getItem('moja-apka-zab'))return;if(!todos.some(x=>x.id==='zab2-0'))todos.push({kind:'todo',g:'zab',id:'zab2-0',t:'Topánky (šľapky a turistické)',done:false,ts:Date.now()+50});localStorage.setItem('moja-apka-zab2','1');saveLocal()}catch(e){}}
+function drawZab(){seedZab();seedZab2();const b=$('zabSec'),L=zabL(),d=L.filter(t=>t.done).length,all=d===L.length;b.hidden=!L.length;if(!L.length){b.innerHTML='';return}b.classList.toggle('all',all);const old=b.querySelector('input'),v=old?old.value:'',fo=old&&document.activeElement===old;
  b.innerHTML=`<div class="zh"><h2>${all?'Máš všetko':'Nezabudni'}</h2><span>${d} z ${L.length}</span></div><div class="zg">${L.map(t=>{const m=/^(.+?)\s*\((.+)\)$/.exec(t.t);return `<button type="button" class="zi${m||t.t.length>16?' w':''}" role="checkbox" aria-checked="${!!t.done}" data-zab="${esc(t.id)}"><i>${t.done?'✓':''}</i><span><b>${esc(m?m[1]:t.t)}</b>${m?`<small>${esc(m[2])}</small>`:''}</span></button>`}).join('')}</div><form><input placeholder="Pridať ďalšie" aria-label="Pridať do zoznamu" enterkeyhint="done"><button aria-label="Pridať">+</button></form><button type="button" class="zx">Vymazať zoznam</button>`;const n=b.querySelector('input');n.value=v;if(fo)n.focus()}
 $('zabSec').addEventListener('click',async e=>{const b=e.target.closest('[data-zab]');if(b){const t=todos.find(x=>x.id===b.dataset.zab);if(t){await put({...t,done:!t.done});drawZab()}return}
  if(e.target.closest('.zx')){const L=zabL();for(const t of L)await del(t.id);drawZab();toast('Zoznam vymazaný',async()=>{for(const t of L)await put(t);drawZab()})}});
